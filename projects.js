@@ -1,8 +1,8 @@
 // Projects section
 (() => {
   // ↓↓ paste your GitHub repository links between the quotes ↓↓
-  const KINDLY_LINK = "https://github.com/mikatam-code";
-  const BOBA_LINK   = "https://github.com/mikatam-code";
+  const KINDLY_LINK = "https://github.com/mikatam-code/Kindly";
+  const BOBA_LINK   = "https://github.com/victoriahyyeung/bad-bubble-tea";
 
   const projects = [
     {
@@ -48,7 +48,6 @@
       <h3>${p.name}</h3>
       <small>${p.date}</small>
       <p>${p.about}</p>
-      <p><b>How I made it:</b> ${p.how}</p>
       <ul>${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
       <a href="${p.link}" target="_blank" rel="noopener">View on GitHub ↗</a>
     </article>`).join("");
