@@ -48,52 +48,91 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ---------- painting swirls where you hover ----------
+  // ---------- the painting is made of tiny beads that twirl under your mouse ----------
   const canvas = document.querySelector("#painting");
   const ctx = canvas.getContext("2d");
   const art = new Image();
+  const BEAD = 5;          // bead size: smaller number = smaller beads
+  const RADIUS = 140;      // size of the twirl
+  const SPEED = 0.05;      // twirl speed
+
+  const sheet = document.createElement("canvas");          // the painting cut into round beads
   const mouse = { x: 0, y: 0, over: false };
-  let strength = 0, running = false;
+  let beads = [], direction = 1, running = false;
 
-  function paint() {
-    strength += ((mouse.over ? 1 : 0) - strength) * 0.06;    // ease in and out
-    ctx.drawImage(full, 0, 0);
-    const radius = canvas.width * 0.22, rings = 40;
-    if (strength > 0.01) {
-      for (let i = 0; i < rings; i++) {
-        const inward = i / rings;                              // 0 = edge, near 1 = centre
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, radius * (1 - inward), 0, Math.PI * 2);
-        ctx.clip();
-        ctx.translate(mouse.x, mouse.y);
-        ctx.rotate(inward * inward * 3 * strength);
-        ctx.translate(-mouse.x, -mouse.y);
-        ctx.drawImage(full, 0, 0);
-        ctx.restore();
-      }
-    }
-    if (mouse.over || strength > 0.01) requestAnimationFrame(paint);
-    else { running = false; ctx.drawImage(full, 0, 0); }
-  }
-
-  const full = document.createElement("canvas");            // resized copy of the painting
   art.onload = () => {
-    canvas.width = full.width = Math.min(art.width, 900);
-    canvas.height = full.height = canvas.width * art.height / art.width;
-    full.getContext("2d").drawImage(art, 0, 0, full.width, full.height);
-    ctx.drawImage(full, 0, 0);
+    canvas.width = sheet.width = 780;
+    canvas.height = sheet.height = Math.round(780 * art.height / art.width / BEAD) * BEAD;
+
+    const dot = document.createElement("canvas");
+    dot.width = dot.height = BEAD;
+    const d = dot.getContext("2d");
+    d.arc(BEAD / 2, BEAD / 2, BEAD / 2, 0, Math.PI * 2);
+    d.fill();
+
+    const c = sheet.getContext("2d");
+    c.drawImage(art, 0, 0, sheet.width, sheet.height);
+    c.globalCompositeOperation = "destination-in";
+    c.fillStyle = c.createPattern(dot, "repeat");
+    c.fillRect(0, 0, sheet.width, sheet.height);
+
+    beads = [];
+    for (let y = 0; y < sheet.height; y += BEAD)
+      for (let x = 0; x < sheet.width; x += BEAD)
+        beads.push({ x, y, angle: 0, cx: x, cy: y });
+    ctx.drawImage(sheet, 0, 0);
   };
   art.src = "starry.jpg";
 
+  function twirl() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let moving = false;
+    for (const b of beads) {
+      const near = mouse.over ? 1 - Math.hypot(b.x - mouse.x, b.y - mouse.y) / RADIUS : 0;
+      if (near > 0) {                                      // spin, faster near the centre
+        if (!b.angle) { b.cx = mouse.x; b.cy = mouse.y; }
+        b.cx += (mouse.x - b.cx) * 0.15;
+        b.cy += (mouse.y - b.cy) * 0.15;
+        b.angle = (b.angle + direction * SPEED * near) % (Math.PI * 2);
+      } else if (b.angle) {                                // glide back home
+        if (Math.abs(b.angle) > Math.PI) b.angle -= Math.sign(b.angle) * Math.PI * 2;
+        b.angle *= 0.94;
+        if (Math.abs(b.angle) < 0.005) b.angle = 0;
+      }
+      let x = b.x, y = b.y;
+      if (b.angle) {
+        moving = true;
+        const cos = Math.cos(b.angle), sin = Math.sin(b.angle);
+        const dx = b.x - b.cx, dy = b.y - b.cy;
+        x = b.cx + dx * cos - dy * sin;
+        y = b.cy + dx * sin + dy * cos;
+      }
+      ctx.drawImage(sheet, b.x, b.y, BEAD, BEAD, x, y, BEAD, BEAD);
+    }
+    if (mouse.over || moving) requestAnimationFrame(twirl);
+    else running = false;
+  }
+
+  // circle your mouse to choose the direction, then it keeps going by itself
+  let last = null, heading = null;
   canvas.addEventListener("pointermove", e => {
     const box = canvas.getBoundingClientRect();
     mouse.x = (e.clientX - box.left) * canvas.width / box.width;
     mouse.y = (e.clientY - box.top) * canvas.height / box.height;
     mouse.over = true;
-    if (!running) { running = true; paint(); }
+    if (last && Math.hypot(mouse.x - last.x, mouse.y - last.y) > 12) {
+      const step = { x: mouse.x - last.x, y: mouse.y - last.y };
+      if (heading) {
+        const turn = heading.x * step.y - heading.y * step.x;
+        if (Math.abs(turn) > 60) direction = Math.sign(turn);
+      }
+      heading = step;
+      last = null;
+    }
+    last = last || { x: mouse.x, y: mouse.y };
+    if (!running && beads.length) { running = true; twirl(); }
   });
-  canvas.addEventListener("pointerleave", () => mouse.over = false);
+  canvas.addEventListener("pointerleave", () => { mouse.over = false; last = heading = null; });
 })();
 
 // ribbon bookmark that slides down as you scroll
