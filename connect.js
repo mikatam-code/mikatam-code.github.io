@@ -1,10 +1,10 @@
 // Toronto clock + "Let's Connect" page
 (() => {
   // ↓↓ put your own details between the quotes ↓↓
-  const EMAIL    = "you@example.com";
+  const EMAIL    = "bemikatam@gmail.com";
   const GITHUB   = "https://github.com/mikatam-code";
-  const LINKEDIN = "https://www.linkedin.com/";
-  const DEVPOST  = "https://devpost.com/";
+  const LINKEDIN = "https://www.linkedin.com/in/mika-tam";
+  const DEVPOST  = "https://devpost.com/bemikatam";
 
   document.head.insertAdjacentHTML("beforeend", `<style>
     #clock {
@@ -90,7 +90,7 @@
   // ---------- clock ----------
   document.body.insertAdjacentHTML("beforeend", `<div id="clock"></div>`);
   const clock = document.querySelector("#clock");
-  const tick = () => clock.textContent = "TORONTO · " + new Date().toLocaleTimeString("en-US",
+  const tick = () => clock.textContent = "ET · " + new Date().toLocaleTimeString("en-US",
     { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" });
   tick();
   setInterval(tick, 1000);
