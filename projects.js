@@ -1,23 +1,26 @@
 // Projects section: folders that open when you hover
 (() => {
   // ↓↓ paste your GitHub repository links between the quotes ↓↓
-  const KINDLY_LINK  = "https://github.com/mikatam-code";
-  const BOBA_LINK    = "https://github.com/mikatam-code";
-  const BIOTECH_LINK = "https://github.com/mikatam-code";
+  const KINDLY_LINK  = "https://github.com/mikatam-code/Kindly";
+  const BOBA_LINK    = "https://github.com/victoriahyyeung/bad-bubble-tea";
+  const BIOTECH_LINK = "https://github.com/mikatam-code/BioMission";
 
   const projects = [
     {
-      name: "Kindly", tab: "kindly · ai planner", photo: "kindly.jpg", colour: "#f9dfe3", link: KINDLY_LINK, date: "",
-      about: "Built an AI-powered scheduling agent that converts natural-language requests into organized, conflict-free schedules. Developed a FastAPI backend integrating Gemini for intent extraction and response generation, alongside Steel.dev for real-world web research. Designed a hybrid architecture combining LLM-based reasoning with deterministic Python scheduling algorithms to enforce time constraints and prevent scheduling conflicts..",
+      name: "Kindly", tab: "kindly", photo: "kindly.jpg", colour: "#f9dfe3", link: KINDLY_LINK, date: "",
+      hook: "Plan your busy day by simply word-vomiting your plans to Kindly!",
+      about: "Developed a 2D platformer inspired by Geometry Dash, implementing player movement, jumping mechanics, collision detection, and moving obstacles. Built keyboard controls and level progression while testing and debugging gameplay logic to improve responsiveness and ensure consistent game behaviour..",
       tags: ["Python", "JavaScript", "HTML/CSS", "FastAPI", "Gemini", "Steel.dev"]
     },
     {
-      name: "Bubble Tea Cafe", tab: "bubble tea cafe", photo: "boba.jpg", colour: "#f6d3da", link: BOBA_LINK, date: "",
+      name: "Bad Bubble Tea", tab: "bad bubble tea", photo: "boba.jpg", colour: "#f6d3da", link: BOBA_LINK, date: "",
+      hook: "Make bubble tea orders as quickly as possible for your cat customers with this cooking game!",
       about: "Developed an interactive bubble tea shop game featuring ingredient preparation, customer order management, and a scoring system. Implemented gameplay mechanics including fruit cutting and blending, tapioca cooking, ingredient spawning, order validation, animations, and screen transitions using object-oriented programming. Collaborated with a teammate through GitHub to build, test, and debug game functionality.",
       tags: ["Java", "Java Swing", "OOP", "GitHub"]
     },
     {
-      name: "Biotech Adventure", tab: "biotech adventure", photo: "biotech.jpg", colour: "#f3e4e1", link: BIOTECH_LINK, date: "",
+      name: "Biomission", tab: "biomission", photo: "biotech.jpg", colour: "#f3e4e1", link: BIOTECH_LINK, date: "",
+      hook: "Navigate through the bloodstream and collect objects while avoiding obstacles with a friend. Defeat the bad virus at the end!",
       about: "Developed a 2D platformer inspired by Geometry Dash, implementing player movement, jumping mechanics, collision detection, and moving obstacles. Built keyboard controls and level progression while testing and debugging gameplay logic to improve responsiveness and ensure consistent game behaviour.",
       tags: ["Java"]
     }
@@ -67,7 +70,7 @@
     .tab::after { bottom: -18px; background: radial-gradient(circle at 100% 100%, transparent 17.5px, var(--c) 18px); }
     .tab span {
       writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; margin-left: -4px;
-      background: #fff; border-radius: 7px; padding: 14px 3px; font-size: 1.05rem; box-shadow: 0 1px 4px #0002;
+      background: #fff; border-radius: 7px; padding: 14px 3px; font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; box-shadow: 0 1px 4px #0002;
     }
     .photo { height: 100%; overflow: hidden; box-shadow: 0 0 10px #0003; }
     .photo img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s; }
@@ -82,7 +85,7 @@
     }
     .info > * { max-width: 640px; flex-shrink: 0; }
     .folder:hover .info, .folder:focus-within .info { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: .25s; }
-    .info h3 { font-size: clamp(2rem, 5.5svh, 3.6rem); font-weight: 600; text-transform: uppercase; line-height: 1; }
+    .info h3 { font-size: clamp(2rem, 5.5svh, 3.6rem); font-weight: 600; line-height: 1; }
     .info small { font: 1.5rem "Pinyon Script", cursive; color: #cc6b86; }
     .info p { margin-top: 14px; }
     .info ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0; }
@@ -109,6 +112,7 @@
       <div class="info">
         <h3>${p.name}</h3>
         <small>${p.date}</small>
+        <p><b>${p.hook}</b></p>
         <p>${p.about}</p>
         <ul>${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
         <a href="${p.link}" target="_blank" rel="noopener">View on GitHub ↗</a>

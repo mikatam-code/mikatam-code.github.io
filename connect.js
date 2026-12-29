@@ -55,10 +55,10 @@
     <section id="connect">
       <p class="label top">CONTACT</p>
       <h2>Let's<br>Connect<span>.</span></h2>
-      <p class="intro">I'm always down for good conversations and new opportunities. Let's build something great together.</p>
+      <p class="intro">I'm open to new opportunities, good conversations and fun collaborations. Have something in mind, or just want to say hi? I'd love to hear from you!</p>
       <div class="mail">
         <a href="mailto:${EMAIL}">
-          <span><span class="label">DON'T HESITATE TO REACH OUT!</span><strong>${EMAIL}</strong></span>
+          <span><span class="label">DROP ME A LINE</span><strong>${EMAIL}</strong></span>
           <i>↗</i>
         </a>
         <button type="button">COPY</button>
