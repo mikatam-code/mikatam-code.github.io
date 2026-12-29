@@ -19,7 +19,7 @@
       tags: ["Java", "Java Swing", "OOP", "GitHub"]
     },
     {
-      name: "Biomission", tab: "biomission", photo: "biotech.jpg", colour: "#f3e4e1", link: BIOTECH_LINK, date: "",
+      name: "BioMission", tab: "biomission", photo: "biotech.jpg", colour: "#f3e4e1", link: BIOTECH_LINK, date: "",
       hook: "Navigate through the bloodstream and collect objects while avoiding obstacles with a friend. Defeat the bad virus at the end!",
       about: "Developed a 2D platformer inspired by Geometry Dash, implementing player movement, jumping mechanics, collision detection, and moving obstacles. Built keyboard controls and level progression while testing and debugging gameplay logic to improve responsiveness and ensure consistent game behaviour.",
       tags: ["Java"]
