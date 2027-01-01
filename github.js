@@ -7,9 +7,9 @@
       position: fixed; z-index: 1000; width: 160px; padding: 14px 12px; display: block; text-decoration: none; border-radius: 14px;
       background: #fffaf6; color: #2a2024; text-align: center; font: 14px Arial, sans-serif;
       box-shadow: 0 12px 30px #0008, 0 0 20px #c3a6ff88;
-      visibility: hidden; opacity: 0; scale: .9; transition: opacity .25s, scale .25s, visibility .25s;
+      visibility: hidden; opacity: 0; translate: 30px 0; transition: .35s .25s;
     }
-    #github-card.open { visibility: visible; opacity: 1; scale: 1; }
+    #github-card.open { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
     #github-card .days { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); grid-auto-columns: 14px; gap: 4px; justify-content: center; margin: 10px 0; }
     #github-card .days span { border-radius: 4px; background: #ebe6f2; }
     #github-card .days .l1 { background: #dccbff; }
@@ -18,14 +18,10 @@
     #github-card .days .l4 { background: #6b43b5; }
     #github-card b { display: block; padding: 7px; border-radius: 30px; background: #f9dfe3; color: #a8415f; }
     #github-card:hover b { background: #c3a6ff; color: #fff; }
-    #github-card small {
-      color: #e879a8;
-      }
   </style>`);
 
   document.body.insertAdjacentHTML("beforeend", `
     <a id="github-card" href="https://github.com/${USER}" target="_blank" rel="noopener">
-      <small>mikatam-code</small>
       <div class="total">last 30 days</div>
       <div class="days"></div>
       <b>open GitHub ↗</b>
