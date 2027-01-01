@@ -7,13 +7,13 @@
 
   const projects = [
     {
-      name: "Kindly", video: "kindly.mp4", size: [1280, 718], tab: "kindly", photo: "kindly.jpg", colour: "#f9dfe3", link: KINDLY_LINK, date: "Sep 2026",
+      name: "Kindly", video: "kindly.mp4", size: [1280, 718], tab: "kindly", photo: "kindly.jpg", colour: "#f9dfe3", link: KINDLY_LINK, date: "",
       hook: "Plan your busy day by simply word-vomiting your plans to Kindly!",
       about: "Built an AI-powered scheduling agent that converts natural-language requests into organized, conflict-free schedules. Developed a FastAPI backend integrating Gemini for intent extraction and response generation, alongside Steel.dev for real-world web research. Designed a hybrid architecture combining LLM-based reasoning with deterministic Python scheduling algorithms to enforce time constraints and prevent scheduling conflicts.",
       tags: ["Python", "JavaScript", "HTML/CSS", "FastAPI", "Gemini", "Steel.dev"]
     },
     {
-      name: "Bad Bubble Tea", video: "boba.mp4", size: [540, 966], tab: "bad bubble tea", photo: "boba.jpg", colour: "#f6d3da", link: BOBA_LINK, date: "May – Jun 2026",
+      name: "Bad Bubble Tea", video: "boba.mp4", size: [540, 966], tab: "bad bubble tea", photo: "boba.jpg", colour: "#f6d3da", link: BOBA_LINK, date: "",
       hook: "Make bubble tea orders as quickly as possible for your cat customers with this cooking game!",
       about: "Developed an interactive bubble tea shop game featuring ingredient preparation, customer order management, and a scoring system. Implemented gameplay mechanics including fruit cutting and blending, tapioca cooking, ingredient spawning, order validation, animations, and screen transitions using object-oriented programming. Collaborated with a teammate through GitHub to build, test, and debug game functionality.",
       tags: ["Java", "Java Swing", "OOP", "GitHub"]
